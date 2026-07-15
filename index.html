@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics I &amp; II — Drafting Table</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Spectral:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<!-- ============ NAV ============ -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">§</span>
+      <span>PHYSICS&nbsp;I·II</span>
+    </a>
+    <nav class="topnav">
+      <a href="#mechanics">Sheet 01 — Mechanics</a>
+      <a href="#emwaves">Sheet 02 — E&amp;M / Waves</a>
+      <a href="#formulae">Reference</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Drafted for self-study &nbsp;·&nbsp; Scale N.T.S. &nbsp;·&nbsp; Rev. 2026</p>
+    <h1 class="hero-title">A drafting table<br>for Physics I &amp; II</h1>
+    <p class="hero-sub">Kinematics through Newton's laws, then charge, current, and waves —
+      worked out on the same blue grid engineers use, with the diagrams left live so you can move them.</p>
+    <a class="hero-cta" href="#mechanics">Unroll Sheet 01 ↓</a>
+  </div>
+
+  <svg class="hero-diagram" viewBox="0 0 640 360" aria-hidden="true">
+    <!-- launch platform -->
+    <line x1="40" y1="300" x2="600" y2="300" class="draft-line"/>
+    <line x1="60" y1="300" x2="60" y2="280" class="draft-line"/>
+    <!-- trajectory path, drawn by JS via stroke-dashoffset -->
+    <path id="heroTrajectory" d="M 60 300 Q 260 60 460 300" class="draft-path"/>
+    <circle id="heroBall" cx="60" cy="300" r="6" class="draft-ball"/>
+    <!-- angle marker -->
+    <line x1="60" y1="300" x2="140" y2="230" class="draft-dash"/>
+    <path d="M 90 300 A 30 30 0 0 1 82 275" class="draft-arc"/>
+    <text x="96" y="290" class="draft-label">θ</text>
+    <text x="300" y="40" class="draft-label draft-label--title">v₀, θ ⟶ x(t), y(t)</text>
+  </svg>
+
+  <div class="title-block">
+    <div class="tb-row"><span>TITLE</span><strong>Physics I &amp; II — Study Sheets</strong></div>
+    <div class="tb-row"><span>SHEET</span><strong>1 of 2</strong></div>
+    <div class="tb-row"><span>SCALE</span><strong>N.T.S.</strong></div>
+  </div>
+</section>
+
+<main>
+
+<!-- ============ PHYSICS I : MECHANICS ============ -->
+<section id="mechanics" class="sheet">
+  <div class="sheet-header">
+    <p class="eyebrow">Sheet 01</p>
+    <h2>Mechanics <span class="sheet-sub">— Physics I</span></h2>
+    <p class="sheet-intro">Kinematics, Newton's laws, energy and momentum: everything that follows from
+      "where is it, and how fast." The two instruments below are the ones every mechanics course leans on hardest —
+      drag their controls and watch the diagram redraw itself.</p>
+  </div>
+
+  <!-- Instrument 1: Projectile Motion -->
+  <article class="instrument" id="projectile-instrument">
+    <div class="instrument-head">
+      <h3><span class="tag">Instrument 01</span>Projectile motion</h3>
+      <p class="instrument-note">Launch a point mass under gravity alone. Adjust speed, angle, and g.</p>
+    </div>
+    <div class="instrument-body">
+      <div class="instrument-canvas-wrap">
+        <canvas id="projectileCanvas" width="640" height="380"></canvas>
+        <div class="readout-row" id="projectileReadout">
+          <div class="readout"><span>Range</span><strong id="pRange">—</strong></div>
+          <div class="readout"><span>Max height</span><strong id="pHeight">—</strong></div>
+          <div class="readout"><span>Time of flight</span><strong id="pTime">—</strong></div>
+        </div>
+      </div>
+      <div class="instrument-controls">
+        <label>Launch speed v₀ <output id="pSpeedOut">18</output> m/s
+          <input type="range" id="pSpeed" min="4" max="30" value="18" step="1">
+        </label>
+        <label>Launch angle θ <output id="pAngleOut">45</output>°
+          <input type="range" id="pAngle" min="5" max="85" value="45" step="1">
+        </label>
+        <label>Gravity g <output id="pGravOut">9.8</output> m/s²
+          <input type="range" id="pGrav" min="1.6" max="24.8" value="9.8" step="0.1">
+        </label>
+        <button class="fire-btn" id="pFire">Launch ▸</button>
+        <p class="scribble" id="projectileScribble">Try 45° first — it's the angle that maximizes range on flat ground.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- Instrument 2: Pendulum / SHM -->
+  <article class="instrument" id="pendulum-instrument">
+    <div class="instrument-head">
+      <h3><span class="tag">Instrument 02</span>Simple pendulum</h3>
+      <p class="instrument-note">Small-angle simple harmonic motion: T = 2π√(L/g).</p>
+    </div>
+    <div class="instrument-body">
+      <div class="instrument-canvas-wrap">
+        <canvas id="pendulumCanvas" width="640" height="380"></canvas>
+        <div class="readout-row">
+          <div class="readout"><span>Period T</span><strong id="pdPeriod">—</strong></div>
+          <div class="readout"><span>Ang. freq. ω</span><strong id="pdOmega">—</strong></div>
+          <div class="readout"><span>Swing state</span><strong id="pdState">running</strong></div>
+        </div>
+      </div>
+      <div class="instrument-controls">
+        <label>Length L <output id="pdLenOut">1.5</output> m
+          <input type="range" id="pdLen" min="0.3" max="3" value="1.5" step="0.1">
+        </label>
+        <label>Start angle θ₀ <output id="pdAngOut">25</output>°
+          <input type="range" id="pdAng" min="5" max="45" value="25" step="1">
+        </label>
+        <label>Gravity g <output id="pdGravOut">9.8</output> m/s²
+          <input type="range" id="pdGrav" min="1.6" max="24.8" value="9.8" step="0.1">
+        </label>
+        <button class="fire-btn" id="pdToggle">Pause ▸</button>
+        <p class="scribble">Halving g (try 1.6, the Moon) — the swing slows but doesn't stop; period only depends on L and g.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ PHYSICS II : E&M AND WAVES ============ -->
+<section id="emwaves" class="sheet sheet--alt">
+  <div class="sheet-header">
+    <p class="eyebrow">Sheet 02</p>
+    <h2>Electricity, magnetism &amp; waves <span class="sheet-sub">— Physics II</span></h2>
+    <p class="sheet-intro">Charge in motion, and disturbances that propagate. Two more instruments:
+      a simple circuit you can overload, and two wave sources you can push in or out of phase.</p>
+  </div>
+
+  <!-- Instrument 3: Ohm's Law circuit -->
+  <article class="instrument" id="circuit-instrument">
+    <div class="instrument-head">
+      <h3><span class="tag">Instrument 03</span>Ohm's law circuit</h3>
+      <p class="instrument-note">One resistor, one source: V = IR. Watch the bulb and the ammeter respond together.</p>
+    </div>
+    <div class="instrument-body">
+      <div class="instrument-canvas-wrap">
+        <canvas id="circuitCanvas" width="640" height="380"></canvas>
+        <div class="readout-row">
+          <div class="readout"><span>Current I</span><strong id="cCurrent">—</strong></div>
+          <div class="readout"><span>Power P</span><strong id="cPower">—</strong></div>
+          <div class="readout"><span>Status</span><strong id="cStatus">nominal</strong></div>
+        </div>
+      </div>
+      <div class="instrument-controls">
+        <label>Voltage V <output id="cVoltOut">9</output> V
+          <input type="range" id="cVolt" min="0" max="24" value="9" step="0.5">
+        </label>
+        <label>Resistance R <output id="cResOut">30</output> Ω
+          <input type="range" id="cRes" min="2" max="200" value="30" step="1">
+        </label>
+        <p class="scribble">Drop R toward zero at high V and the ammeter needle pins — that's a short circuit, not a bug.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- Instrument 4: Wave interference -->
+  <article class="instrument" id="wave-instrument">
+    <div class="instrument-head">
+      <h3><span class="tag">Instrument 04</span>Two-source interference</h3>
+      <p class="instrument-note">Two point sources radiating in phase (or not). Bright bands mark constructive interference.</p>
+    </div>
+    <div class="instrument-body">
+      <div class="instrument-canvas-wrap">
+        <canvas id="waveCanvas" width="640" height="380"></canvas>
+        <div class="readout-row">
+          <div class="readout"><span>Wavelength λ</span><strong id="wLambda">—</strong></div>
+          <div class="readout"><span>Source spacing d</span><strong id="wSpacing">—</strong></div>
+          <div class="readout"><span>Phase diff.</span><strong id="wPhase">0</strong></div>
+        </div>
+      </div>
+      <div class="instrument-controls">
+        <label>Wavelength λ <output id="wLambdaOut">40</output> px
+          <input type="range" id="wLambdaIn" min="14" max="70" value="40" step="1">
+        </label>
+        <label>Source spacing d <output id="wSpacingOut">160</output> px
+          <input type="range" id="wSpacingIn" min="40" max="300" value="160" step="5">
+        </label>
+        <label>Phase difference Δφ <output id="wPhaseOut">0</output>·π
+          <input type="range" id="wPhaseIn" min="0" max="2" value="0" step="0.1">
+        </label>
+        <p class="scribble">Set Δφ to 1·π — the pattern flips, bright fringes become dark. That's destructive interference at the midline.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============ FORMULA REFERENCE ============ -->
+<section id="formulae" class="sheet sheet--formulae">
+  <div class="sheet-header">
+    <p class="eyebrow">Appendix</p>
+    <h2>Formula reference</h2>
+    <p class="sheet-intro">The equations behind the instruments above, grouped by sheet.</p>
+  </div>
+
+  <div class="formula-columns">
+    <div class="formula-col">
+      <h3>Sheet 01 — Mechanics</h3>
+      <ul class="formula-list">
+        <li><span class="f-name">Kinematics</span><span class="f-eq">v = v₀ + at &nbsp;·&nbsp; x = x₀ + v₀t + ½at²</span></li>
+        <li><span class="f-name">Newton's 2nd law</span><span class="f-eq">F = ma</span></li>
+        <li><span class="f-name">Projectile range</span><span class="f-eq">R = v₀² sin(2θ) / g</span></li>
+        <li><span class="f-name">Kinetic energy</span><span class="f-eq">K = ½mv²</span></li>
+        <li><span class="f-name">Gravitational PE</span><span class="f-eq">U = mgh</span></li>
+        <li><span class="f-name">Momentum</span><span class="f-eq">p = mv &nbsp;·&nbsp; Σp before = Σp after</span></li>
+        <li><span class="f-name">Pendulum period</span><span class="f-eq">T = 2π√(L/g)</span></li>
+      </ul>
+    </div>
+    <div class="formula-col">
+      <h3>Sheet 02 — E&amp;M / Waves</h3>
+      <ul class="formula-list">
+        <li><span class="f-name">Coulomb's law</span><span class="f-eq">F = kq₁q₂ / r²</span></li>
+        <li><span class="f-name">Ohm's law</span><span class="f-eq">V = IR</span></li>
+        <li><span class="f-name">Electric power</span><span class="f-eq">P = IV = I²R</span></li>
+        <li><span class="f-name">Capacitance</span><span class="f-eq">Q = CV</span></li>
+        <li><span class="f-name">Wave speed</span><span class="f-eq">v = fλ</span></li>
+        <li><span class="f-name">Constructive interference</span><span class="f-eq">Δpath = nλ</span></li>
+        <li><span class="f-name">Destructive interference</span><span class="f-eq">Δpath = (n + ½)λ</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="title-block title-block--footer">
+    <div class="tb-row"><span>TITLE</span><strong>Physics I &amp; II — Study Sheets</strong></div>
+    <div class="tb-row"><span>SHEET</span><strong>2 of 2</strong></div>
+    <div class="tb-row"><span>DRAWN BY</span><strong>you, with a slider</strong></div>
+  </div>
+  <p class="footer-note">Built as a study aid. Every constant on this page can be dragged — that's the point.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
